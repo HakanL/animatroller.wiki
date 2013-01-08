@@ -14,3 +14,5 @@
 * State Machine controller for Single Instance events (button activates sequence, then back to normal ambient music for example)
 * Sequence for single/multi instance triggering
 * IO Expander using Propeller SPIN (optional)
+
+You can use the free Microsoft Visual Studio 2012 Express C# edition to compile and run the solution. Uses .NET 4.5 features. Tested on Windows 7 and 8.
