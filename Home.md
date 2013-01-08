@@ -1,1 +1,3 @@
-Welcome to the animatroller wiki!
+Welcome to the Animatroller wiki!
+
+[Features](Features)
