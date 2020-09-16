@@ -12,5 +12,6 @@ Video of Halloween 2012 display (not great quality): [Halloween 2012](http://www
 
 Knowledge base articles:
 [How to enable the sACN/E1.31 protocol in Wireshark](wiki/Enable-sACN-E1.31-protocol-in-Wireshark)
+
 [Help page for the Animatroller Tools](wiki/Animatroller-Tools)
 
