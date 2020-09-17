@@ -1,7 +1,7 @@
 
 # Animatroller Tools
 
-This documentation is for the tools that can be used to manipulate recordings (capture-files) for the DMXking products.
+This documentation is for the [tools](https://github.com/HakanL/animatroller/releases) that can be used to manipulate recordings (capture-files) for the DMXking products.
 
 ## Prerequisite
 These tools are built with .NET Core 3.1. They have been tested on Windows, but should work on Linux and MacOS as well. You need to install .NET Core 3.1 runtime if you don't already have it. It's available here: [.NET Core Runtime](https://dotnet.microsoft.com/download).
