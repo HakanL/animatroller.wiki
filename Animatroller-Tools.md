@@ -1,3 +1,4 @@
+
 # Animatroller Tools
 
 This documentation is for the tools that can be used to manipulate recordings (capture-files) for the DMXking products.
@@ -49,3 +50,42 @@ More documentation to come later.
 ## Post Processor
 
 This utility is used to analyze and manipulate existing capture files for later playback on or off DMXking devices.
+To trim out the black (all channels 0%) at start and end of file:
+
+    PostProcessor -i show001.cap -if PCapArtNet -o show001_proc.cap -of PCapArtNet -c TrimBlack
+
+This command takes an input file (show001.cap) in the PCapArtNet format. It will output to a file called show001_proc.cap in the same format. It will execute the TrimBlack command. It will then analyze the file and write the result to the output file.
+```
+1345 frames in input file
+1144 frames written to output file
+```
+The next feature you'll use is to find the potential loop points. It will always start with the first frame (therefor it's good to start with the Trim command above) and then find a good loop point based on that. See this example command:
+
+    PostProcessor -i show001_proc.cap -if PCapArtNet -c FindLoop
+Note how we used the previous output file (show001_proc.cap) as input to the _FindLoop_ command. The output will look like this:
+```
+Position:  89.3%   Match: 100.00%   TrimPos: 1200
+Position:  74.4%   Match: 100.00%   TrimPos: 1000
+Position:  59.5%   Match: 100.00%   TrimPos: 800
+Position:  44.6%   Match: 100.00%   TrimPos: 600
+Position:  29.8%   Match: 100.00%   TrimPos: 400
+Position:  14.9%   Match: 100.00%   TrimPos: 200
+Position:  89.4%   Match:  98.33%   TrimPos: 1201
+Position:  74.5%   Match:  98.33%   TrimPos: 1001
+Position:  59.6%   Match:  98.33%   TrimPos: 801
+Position:  44.7%   Match:  98.33%   TrimPos: 601
+```
+The output is sorted based on best match and position in the file where the trim position is found. What the output above means that the best match was at position 89.3% of the file (at frame 1200) and it was a perfect match (100%). It means if we trim at this position we will have a seamless loop. Note how this command doesn't have an output file, it will only analyze, not do the actual trimming (since you have to select where you want it to trim based on the output).
+
+The final command is to do the trimming, here's the example command:
+
+    PostProcessor -i show001_proc.cap -if PCapArtNet -o show001_proc2.cap -of PCapArtNet -c TrimEnd -tp 1200
+This will take the previous trimmed file (show001_proc.cap) and output _show001_proc2.cap_ with the end trimmed at position 1200 (see above from the _FindLoop_ command).
+You can now take this file and test it in the DMXPlayer with a loop parameter (-l 5) and verify that it looks good. Otherwise you can try a different trim position and re-test. Once good you can transfer the output capture file to the DMXking SD card. The command to do that is:
+
+    tftp -i 192.168.240.57 PUT show001_proc2.cap show001.cap
+See the DMXking recorder manual for how to do looping shows, but basically you'll put a file called show001.txt that has a single line like this:
+```
+show001
+```
+Which will then loop itself forever.
